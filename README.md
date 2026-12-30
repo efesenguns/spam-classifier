@@ -7,7 +7,7 @@
 | Name | Student No | GitHub |
 |------|-----------|--------|
 | Efe Şengün | 220206040 | [efesenguns](https://github.com/efesenguns) |
-| Baran `<SOYAD>` | `<No>` | `<kullanıcı adı>` |
+| Baransel Yılmaz | `<No>` | `<kullanıcı adı>` |
 
 ## What it does
 
@@ -97,12 +97,12 @@ spam-classifier/
 | Member | Part | Files |
 |---|---|---|
 | Efe Şengün | Language detection, prediction, web form, tests | `src/language.py`, `src/predict.py`, `app/`, `tests/`, `.gitignore` |
-| Baran `<SOYAD>` | Data download, text cleaning, model training and evaluation | `src/download_data.py`, `src/preprocess.py`, `src/train.py`, `requirements.txt` |
+| Baransel Yılmaz | Data download, text cleaning, model training and evaluation | `src/download_data.py`, `src/preprocess.py`, `src/train.py`, `requirements.txt` |
 | Both | README, video | `README.md` |
 
 ## Video
 
-`<VIDEO LINK>`
+`<GOOGLE DRIVE VIDEO LINK>`
 
 ## External code, libraries and AI tools
 
