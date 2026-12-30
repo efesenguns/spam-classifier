@@ -1,6 +1,6 @@
-"""Kaydedilmiş modelleri yükleyip tek bir mesaj için tahmin yapar.
+"""Load the saved models and make a prediction for a single message.
 
-Kullanım:
+Usage:
     python src/predict.py "WINNER! Claim your free prize now"
     python src/predict.py "Tebrikler! 1000 TL hediye kazandınız"
 """
@@ -19,26 +19,26 @@ LANGS = ("en", "tr")
 
 @lru_cache(maxsize=None)
 def load_model(lang: str):
-    """Her dilin modelini bir kez yükler, sonraki çağrılarda aynısını kullanır."""
+    """Load the model of each language once and reuse it in later calls."""
     path = MODEL_DIR / f"spam_model_{lang}.joblib"
     if not path.exists():
         raise FileNotFoundError(
-            f"{path} bulunamadı. Önce 'python src/train.py' çalıştırın."
+            f"{path} not found. Run 'python src/train.py' first."
         )
     return joblib.load(path)
 
 
 def predict(text: str, lang: str = "auto") -> dict:
-    """Tahmin sonucunu döndürür:
+    """Return the prediction result:
     {'label': 'spam'|'ham', 'spam_probability': 0..1, 'lang': 'en'|'tr', 'lang_auto': bool}
     """
     if not text or not text.strip():
-        raise ValueError("Mesaj boş olamaz.")
+        raise ValueError("The message cannot be empty.")
     lang_auto = lang == "auto"
     if lang_auto:
         lang = detect_language(text)
     if lang not in LANGS:
-        raise ValueError(f"Geçersiz dil: {lang}")
+        raise ValueError(f"Invalid language: {lang}")
 
     model = load_model(lang)
     proba = model.predict_proba([text])[0]
@@ -53,7 +53,7 @@ def predict(text: str, lang: str = "auto") -> dict:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print('Kullanım: python src/predict.py "mesaj metni"')
+        print('Usage: python src/predict.py "message text"')
         sys.exit(1)
     r = predict(" ".join(sys.argv[1:]))
-    print(f"[{r['lang'].upper()}] {r['label'].upper()}  (spam olasılığı: {r['spam_probability']:.1%})")
+    print(f"[{r['lang'].upper()}] {r['label'].upper()}  (spam probability: {r['spam_probability']:.1%})")

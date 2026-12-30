@@ -1,13 +1,13 @@
-"""Flask web formu: kullanıcı mesaj yazar, dil algılanır, model spam/ham tahmini yapar.
+"""Flask web form: the user types a message, the language is detected, the model predicts spam/ham.
 
-Kullanım:  python app/app.py   ->  http://127.0.0.1:5000
+Usage:  python app/app.py   ->  http://127.0.0.1:5000
 """
 import sys
 from pathlib import Path
 
 from flask import Flask, render_template, request
 
-# src/ klasöründeki modülleri import edebilmek için
+# Needed to import the modules in the src/ folder
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from predict import predict  # noqa: E402
 
@@ -26,9 +26,9 @@ def index():
         if lang not in LANG_OPTIONS:
             lang = "auto"
         if not text.strip():
-            error = "Lütfen bir mesaj girin."
+            error = "Please enter a message."
         elif len(text) > MAX_LEN:
-            error = f"Mesaj en fazla {MAX_LEN} karakter olabilir."
+            error = f"The message can be at most {MAX_LEN} characters long."
         else:
             result = predict(text, lang)
     return render_template(

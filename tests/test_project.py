@@ -1,6 +1,6 @@
-"""Testler. Çalıştırma: python -m pytest
+"""Tests. Run with: python -m pytest
 
-Not: Test mesajları tamamen uydurmadır, gerçek kişilere ait değildir.
+Note: The test messages are made up and do not belong to real people.
 """
 import sys
 from pathlib import Path
@@ -30,20 +30,20 @@ def test_clean_text_non_string():
 
 
 def test_turkish_lower_dotted_and_dotless_i():
-    # Python'un normal lower() fonksiyonu burada yanlış sonuç verir
+    # Python's normal lower() gives the wrong result here
     assert turkish_lower("IŞIK İSTANBUL") == "ışık istanbul"
 
 
 def test_turkish_folding_matches_ascii_spelling():
-    # "toplantısı" ve "toplantisi" aynı kelimeye dönüşmeli
+    # "toplantısı" and "toplantisi" must become the same word
     assert clean_text("Toplantısı ÇOK güzel", "tr") == clean_text("toplantisi cok guzel", "tr")
 
 
-# ---- dil algılama ----
+# ---- language detection ----
 
 @pytest.mark.parametrize("text, expected", [
     ("Akşam toplantıya geliyor musun?", "tr"),
-    ("aksam toplantiya geliyor musun", "tr"),          # Türkçe karaktersiz
+    ("aksam toplantiya geliyor musun", "tr"),          # without Turkish characters
     ("Tebrikler! 500 TL hediye çeki kazandınız", "tr"),
     ("Are you coming to the meeting tonight?", "en"),
     ("Congratulations, you won a free prize, call now", "en"),
@@ -52,7 +52,7 @@ def test_detect_language(text, expected):
     assert detect_language(text) == expected
 
 
-# ---- model (küçük uydurma veriyle) ----
+# ---- model (with small made-up data) ----
 
 FAKE_EN = [
     "WINNER! You won a free prize, call now", "Free entry to win cash, text WIN",
@@ -81,7 +81,7 @@ def test_english_pipeline_learns_simple_pattern(name):
 def test_turkish_pipeline_learns_simple_pattern(name):
     model = build_pipeline(name, "tr")
     model.fit(FAKE_TR, FAKE_LABELS)
-    assert model.predict(["Hediye kazandiniz hemen arayin"])[0] == "spam"   # karaktersiz yazım
+    assert model.predict(["Hediye kazandiniz hemen arayin"])[0] == "spam"   # without Turkish characters
     assert model.predict(["Akşam eve geliyor musun"])[0] == "ham"
 
 

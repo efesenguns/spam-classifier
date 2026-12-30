@@ -1,13 +1,13 @@
-"""Basit kural tabanlı dil algılayıcı: Türkçe (tr) mi İngilizce (en) mi?
+"""Simple rule-based language detector: Turkish (tr) or English (en)?
 
-Hazır bir kütüphane yerine kendimiz yazdık, çünkü sadece iki dil var ve
-mantığı açıklanabilir olsun istedik. Puan dört kaynaktan gelir:
-  1. Türkçeye özgü harfler (ç, ğ, ı, ö, ş, ü, İ)                  -> Türkçe
-  2. Sık kullanılan Türkçe / İngilizce kelimeler                    -> ikisi de
-  3. Türkçe kelime ekleri (-yor, -lar, -mis, -sin ...)              -> Türkçe
-  4. Türkçede olmayan harfler/harf grupları (q, w, x, th, ee, oo)   -> İngilizce
-Veri setinde "Baskanin aksam toplantisi" gibi Türkçe karakter kullanılmadan
-yazılmış çok mesaj olduğu için 2. ve 3. madde önemli.
+No ready-made library is used, because there are only two languages and
+the logic should be easy to explain. The score comes from four sources:
+  1. Letters specific to Turkish (ç, ğ, ı, ö, ş, ü, İ)               -> Turkish
+  2. Common Turkish / English words                                 -> both
+  3. Turkish word endings (-yor, -lar, -mis, -sin ...)              -> Turkish
+  4. Letters/letter groups not used in Turkish (q, w, x, th, ee, oo) -> English
+Rules 2 and 3 matter because many messages in the dataset are written without
+Turkish characters, for example "Baskanin aksam toplantisi".
 """
 import re
 
@@ -15,7 +15,7 @@ from preprocess import TR_FOLD, URL_RE, turkish_lower
 
 TR_CHARS = set("çğıöşüÇĞİÖŞÜ")
 
-# Kelimeler ASCII'ye sadeleştirilmiş halde (ş -> s vb.), çünkü karşılaştırmayı öyle yapıyoruz.
+# The words are simplified to ASCII (ş -> s etc.), because we compare them in that form.
 TR_WORDS = {
     "ve", "bir", "bu", "su", "o", "da", "de", "ne", "icin", "ile", "ben", "sen", "biz", "siz",
     "mi", "mu", "var", "yok", "cok", "daha", "gibi", "ama", "simdi", "nasil", "neden", "evet",
@@ -36,7 +36,7 @@ EN_WORDS = {
     "thanks", "yes", "no", "hi", "hey", "good", "day", "time", "later", "when", "where", "send",
     "prize", "claim", "cash", "mobile", "txt", "stop", "lol", "da", "wat", "im", "dont", "its",
 }
-# Türkçe ekler (sadeleştirilmiş). Kelimenin sonunda arıyoruz; kısa kelimeleri saymıyoruz.
+# Turkish suffixes (simplified). We look for them at the end of a word and skip short words.
 TR_SUFFIX_RE = re.compile(
     r"\w{2,}(?:iyor|uyor|yor|yom|iyom|lar|ler|lari|leri|imiz|iniz|unuz|miz|niz|mis|mus|"
     r"misin|musun|sin|sun|dir|dur|tir|tur|dim|dum|tim|tum|dik|duk|dan|den|tan|ten|nin|nun|"
@@ -48,13 +48,13 @@ WORD_RE = re.compile(r"[a-z]+")
 
 
 def language_scores(text: str) -> dict:
-    """Her dil için bir puan döndürür (hata ayıklama ve rapor için ayrı fonksiyon)."""
-    text = URL_RE.sub(" ", text)  # linkler dil bilgisi taşımaz (www -> 'w' sayılmasın)
+    """Return a score for each language (a separate function, useful for debugging)."""
+    text = URL_RE.sub(" ", text)  # links say nothing about the language (do not count www as 'w')
     tr_char_hits = sum(1 for ch in text if ch in TR_CHARS)
     folded = turkish_lower(text).translate(TR_FOLD)
     words = WORD_RE.findall(folded)
 
-    tr = 2 * tr_char_hits  # Türkçe harf çok güçlü bir işaret
+    tr = 2 * tr_char_hits  # a Turkish letter is a very strong sign
     en = 0
     for w in words:
         if w in TR_WORDS:
@@ -69,11 +69,11 @@ def language_scores(text: str) -> dict:
 
 
 def detect_language(text: str) -> str:
-    """'tr' veya 'en' döndürür.
+    """Return 'tr' or 'en'.
 
-    Eşitlik durumunda (ör. "Uyar", "125 lira") Türkçe varsayılır; uygulamanın
-    hedef kullanıcısı Türkiye'de olduğu için bu daha olası. Kullanıcı formdan
-    dili elle de seçebilir.
+    If the scores are equal, Turkish is assumed, because the target users of
+    the application are in Turkey. The user can also choose the language
+    manually in the form.
     """
     scores = language_scores(text)
     return "en" if scores["en"] > scores["tr"] else "tr"
