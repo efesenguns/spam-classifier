@@ -7,7 +7,7 @@
 | Name | Student No | GitHub |
 |------|-----------|--------|
 | Efe Şengün | 220206040 | [efesenguns](https://github.com/efesenguns) |
-| Baransel Yılmaz | `<No>` | `<kullanıcı adı>` |
+| Baransel Yılmaz | 220206007 | [Baransel1](https://github.com/Baransel1) |
 
 ## What it does
 
