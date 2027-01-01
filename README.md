@@ -1,6 +1,6 @@
 # Spam Classifier with a Web Form
 
-**Topic code:** `<TOPIC CODE>`
+**Topic code:** SE307-21
 
 ## Members
 
@@ -102,7 +102,7 @@ spam-classifier/
 
 ## Video
 
-`<GOOGLE DRIVE VIDEO LINK>`
+[Project video (Google Drive)](https://drive.google.com/file/d/1zLR9-Hh4ohA1trT7z1iqSf-GiHN1n9k-/view?usp=sharing)
 
 ## External code, libraries and AI tools
 
